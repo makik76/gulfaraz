@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Projects | {{ settings.name }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 50vh;">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-subtitle">My Portfolio</p>
+        <h1 class="hero-title">Projects</h1>
+        <p class="hero-description">Explore my collection of AutoCAD projects and technical drawings</p>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section class="section">
+    <div class="container">
+        <!-- Filter Buttons -->
+        <div class="projects-filter">
+            <a href="{% url 'portfolio:projects' %}"
+                class="filter-btn {% if not current_category %}active{% endif %}">All Projects</a>
+            {% for value, label in categories %}
+            <a href="{% url 'portfolio:projects' %}?category={{ value }}"
+                class="filter-btn {% if current_category == value %}active{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            {% if projects %}
+            {% for project in projects %}
+            <div class="project-card" data-category="{{ project.category }}">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" class="project-image">
+                {% else %}
+                <div class="project-image"
+                    style="background: linear-gradient(135deg, {% if project.category == 'architectural' %}#667eea 0%, #764ba2 100%{% elif project.category == 'mechanical' %}#f093fb 0%, #f5576c 100%{% elif project.category == 'electrical' %}#ffecd2 0%, #fcb69f 100%{% elif project.category == 'civil' %}#a8edea 0%, #fed6e3 100%{% elif project.category == '3d_model' %}#4facfe 0%, #00f2fe 100%{% elif project.category == 'floor_plan' %}#43e97b 0%, #38f9d7 100%{% else %}#667eea 0%, #764ba2 100%{% endif %}); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas {% if project.category == 'architectural' %}fa-building{% elif project.category == 'mechanical' %}fa-cogs{% elif project.category == 'floor_plan' %}fa-home{% elif project.category == '3d_model' %}fa-cube{% elif project.category == 'electrical' %}fa-bolt{% elif project.category == 'civil' %}fa-road{% else %}fa-drafting-compass{% endif %}"
+                        style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+                {% endif %}
+                <div class="project-info">
+                    <span class="project-category">{{ project.get_category_display }}</span>
+                    <h3 class="project-title">{{ project.title }}</h3>
+                    <p class="project-description">{{ project.description|truncatewords:25 }}</p>
+                    {% if project.tools_used %}
+                    <div class="project-tools">
+                        {% for tool in project.get_tools_list %}
+                        <span class="tools-badge">{{ tool }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="project-meta">
+                        {% if project.client %}<span><i class="fas fa-user"></i> {{ project.client }}</span>{% endif %}
+                        {% if project.duration %}<span><i class="fas fa-clock"></i> {{ project.duration }}</span>{% endif %}
+                        {% if project.delivery_format %}<span><i class="fas fa-file-export"></i> {{
+                            project.delivery_format }}</span>{% endif %}
+                    </div>
+                    {% if project.completion_date %}
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+                        <i class="far fa-calendar"></i> {{ project.completion_date|date:"M Y" }}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <!-- Default projects when no data -->
+            <div class="project-card" data-category="architectural">
+                <div class="project-image"
+                    style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-building" style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Architectural Drawing</span>
+                    <h3 class="project-title">Modern Office Complex</h3>
+                    <p class="project-description">Complete set of architectural drawings for a contemporary office
+                        building featuring open floor plans, sustainable design elements, and modern aesthetics.</p>
+                </div>
+            </div>
+            <div class="project-card" data-category="mechanical">
+                <div class="project-image"
+                    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-cogs" style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Mechanical Design</span>
+                    <h3 class="project-title">Industrial Machinery Parts</h3>
+                    <p class="project-description">Precision mechanical drawings for custom industrial machinery
+                        components with detailed specifications and assembly instructions.</p>
+                </div>
+            </div>
+            <div class="project-card" data-category="floor_plan">
+                <div class="project-image"
+                    style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-home" style="font-size: 4rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+                <div class="project-info">
+                    <span class="project-category">Floor Plan</span>
+                    <h3 class="project-title">Residential Villa Layout</h3>
+                    <p class="project-description">Comprehensive floor plans for a luxury residential villa with
+                        detailed room layouts, furniture placement, and circulation patterns.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="text-align: center;">
+    <div class="container">
+        <h2 class="section-title">Have a Project in Mind?</h2>
+        <p class="section-description" style="margin-bottom: 40px;">Let's discuss how I can help bring your ideas to
+            life with professional AutoCAD designs.</p>
+        <a href="{% url 'portfolio:contact' %}" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Start a Project
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | {{ settings.name }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="hero" style="min-height: 50vh;">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-subtitle">Get In Touch</p>
+        <h1 class="hero-title">Contact Me</h1>
+        <p class="hero-description">Have a project in mind? Let's discuss how I can help you!</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section">
+    <div class="container">
+        <div class="contact-content">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3>Let's Talk</h3>
+                <p>I'm always excited to work on new projects. Whether you need architectural drawings, mechanical
+                    designs, or 3D models, feel free to reach out. I'll get back to you as soon as possible.</p>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <span>{{ settings.email|default:"gulfaraz@gmail.com" }}</span>
+                    </div>
+                </div>
+
+                {% if settings.phone %}
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <span>{{ settings.phone }}</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if settings.location %}
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <span>{{ settings.location }}</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Response Time</h4>
+                        <span>Usually within 1 hour</span>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div style="margin-top: 30px;">
+                    <h4 style="margin-bottom: 15px;">Follow Me</h4>
+                    <div class="social-links">
+                        {% if settings.linkedin %}
+                        <a href="{{ settings.linkedin }}" class="social-link" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        {% endif %}
+                        {% if settings.github %}
+                        <a href="{{ settings.github }}" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        {% endif %}
+                        {% if settings.twitter %}
+                        <a href="{{ settings.twitter }}" class="social-link" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        {% endif %}
+                        <a href="mailto:{{ settings.email }}" class="social-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form method="post" class="contact-form">
+                {% csrf_token %}
+                <h3 style="margin-bottom: 30px; font-family: var(--font-display);">Send a Message</h3>
+
+                <div class="form-group">
+                    {{ form.name }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.subject }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.message }}
+                </div>
+
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-subtitle">Common Questions</p>
+            <h2 class="section-title">Frequently Asked</h2>
+        </div>
+
+        <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+            <div class="testimonial-card" style="height: fit-content;">
+                <h4 style="margin-bottom: 15px; color: var(--accent-purple);">
+                    <i class="fas fa-question-circle"></i> What file formats do you deliver?
+                </h4>
+                <p style="color: var(--text-secondary);">I deliver projects in DWG, DXF, PDF, and other standard CAD
+                    formats. High-resolution renders can be provided in PNG, JPEG, or TIFF formats.</p>
+            </div>
+
+            <div class="testimonial-card" style="height: fit-content;">
+                <h4 style="margin-bottom: 15px; color: var(--accent-purple);">
+                    <i class="fas fa-question-circle"></i> What is your typical turnaround time?
+                </h4>
+                <p style="color: var(--text-secondary);">Turnaround depends on project complexity. Simple drawings take
+                    2-3 days, while complex projects may take 1-2 weeks. Rush orders are available upon request.</p>
+            </div>
+
+            <div class="testimonial-card" style="height: fit-content;">
+                <h4 style="margin-bottom: 15px; color: var(--accent-purple);">
+                    <i class="fas fa-question-circle"></i> Do you offer revisions?
+                </h4>
+                <p style="color: var(--text-secondary);">Yes! All projects include up to 3 rounds of revisions to ensure
+                    your complete satisfaction with the final deliverables.</p>
+            </div>
+
+            <div class="testimonial-card" style="height: fit-content;">
+                <h4 style="margin-bottom: 15px; color: var(--accent-purple);">
+                    <i class="fas fa-question-circle"></i> How do I get started?
+                </h4>
+                <p style="color: var(--text-secondary);">Simply fill out the contact form above with your project
+                    details. I'll review your requirements and get back to you with a quote and timeline.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
